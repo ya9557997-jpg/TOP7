@@ -21,6 +21,7 @@
             flex-direction: column;
             align-items: center;
             overflow-x: hidden;
+            transition: background 0.5s ease;
         }
 
         /* شريط التنقل العلوي */
@@ -92,6 +93,7 @@
             border-radius: 5px;
             transition: 0.3s;
             font-weight: bold;
+            cursor: pointer;
         }
 
         .dropdown-menu a:hover {
@@ -123,7 +125,7 @@
             text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
         }
 
-        /* حاوية الصورة */
+        /* حاوية الصورة الرئيسية */
         .image-container {
             width: 100%;
             max-width: 350px;
@@ -153,7 +155,7 @@
             font-weight: bold;
         }
 
-        /* الحقوق (TOP7) */
+        /* الحقوق */
         .footer-rights {
             margin-top: auto;
             padding: 20px;
@@ -166,13 +168,138 @@
             text-align: center;
         }
 
+        /* ===== تنسيقات الصفحات الداخلية (أيفون، أندرويد، بيسي) ===== */
+        .hack-page {
+            display: none; /* مخفية افتراضياً */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hack-card {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid #3b82f6; /* لون افتراضي */
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* تخصيص الألوان لصفحة الأيفون (أحمر/بنفسجي) */
+        #iphone-page .hack-card { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.2); }
+        #iphone-page .features-title { color: #3b82f6; }
+        
+        /* تخصيص الألوان لصفحة الأندرويد (أزرق) */
+        #android-page .hack-card { border-color: #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); }
+        #android-page .features-title { color: #3b82f6; }
+        
+        /* تخصيص الألوان لصفحة البيسي (أخضر/سماوي) */
+        #pc-page .hack-card { border-color: #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+        #pc-page .features-title { color: #10b981; }
+
+
+        .hack-card img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #000;
+        }
+
+        .features-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .feature-list {
+            list-style: none;
+            text-align: right;
+            margin-bottom: 25px;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #e2e8f0;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li::before {
+            content: "✦";
+            color: #a855f7;
+            font-size: 20px;
+        }
+
+        /* أزرار التحميل */
+        .download-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        /* ألوان الأزرار حسب الصفحة */
+        #iphone-page .download-btn { background: linear-gradient(90deg, #ef4444, #b91c1c); }
+        #android-page .download-btn { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+        #pc-page .download-btn { background: linear-gradient(90deg, #10b981, #047857); }
+
+        .download-btn:hover { transform: scale(1.02); opacity: 0.9; }
+
+        /* زر العودة */
+        .back-btn {
+            background: none;
+            border: 1px solid #4c1d95;
+            color: #a855f7;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background: #4c1d95; color: white; }
+
+        /* شارات الحالة (يعمل / لا يعمل) */
+        .status-badge {
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .status-working { color: #4ade80; border: 1px solid #4ade80; }
+        .status-not-working { color: #f87171; border: 1px solid #f87171; }
+
     </style>
 </head>
 <body>
 
     <!-- شريط التنقل -->
     <nav class="navbar">
-        <div class="logo">TOP7</div>
+        <div class="logo">RTX</div>
         <button class="menu-btn" onclick="toggleMenu()">
             <span></span>
             <span></span>
@@ -182,22 +309,108 @@
 
     <!-- القائمة المنسدلة -->
     <div class="dropdown-menu" id="myMenu">
-        <a href="#">هاك أيفون</a>
-        <a href="#">هاك أندرويد</a>
-        <a href="#">هاك بيسي</a>
+        <a onclick="showPage('iphone-page')">هاك أيفون</a>
+        <a onclick="showPage('android-page')">هاك أندرويد</a>
+        <a onclick="showPage('pc-page')">هاك بيسي</a>
     </div>
 
-    <!-- المحتوى الرئيسي -->
-    <main class="main-content">
-        <h1 class="main-title">TOP7</h1>
+    <!-- ===== الصفحة الرئيسية ===== -->
+    <main class="main-content" id="home-page">
+        <h1 class="main-title">RTX</h1>
         
         <div class="image-container">
-            <!-- رابط صورتك -->
-            <img src="https://cdn.discordapp.com/attachments/1570898613461319701/1570899058124529684/5109489df908d6f06b39a10d8c677a24.png?ex=6b13cc01&is=6b127a81&hm=8d7b4f977cd8c9ac4149738282bdb49f80eaf48b8bc1eef8fc79d433f7256da2&" alt="TOP7 Logo">
+            <img src="https://cdn.discordapp.com/attachments/1570898613461319701/1570899058124529684/5109489df908d6f06b39a10d8c677a24.png?ex=6b13cc01&is=6b127a81&hm=8d7b4f977cd8c9ac4149738282bdb49f80eaf48b8bc1eef8fc79d433f7256da2&" alt="RTX Logo">
         </div>
 
-        <h2 class="welcome-text">مرحباً بكم في موقع <span>TOP7</span></h2>
+        <h2 class="welcome-text">مرحباً بكم في موقع <span>RTX</span></h2>
     </main>
+
+    <!-- ===== صفحة هاك أيفون ===== -->
+    <section id="iphone-page" class="hack-page">
+        <h2 class="welcome-text" style="margin-bottom: 20px;">مرحباً بك في موقع <span>RTX</span> هنا لدينا هاك دلتا للايفون</h2>
+        
+        <div class="hack-card">
+            <!-- صورة الدلتا -->
+            <img src="https://cdn.discordapp.com/attachments/1570898613461319701/1570899058124529684/5109489df908d6f06b39a10d8c677a24.png?ex=6b13cc01&is=6b127a81&hm=8d7b4f977cd8c9ac4149738282bdb49f80eaf48b8bc1eef8fc79d433f7256da2&" alt="Delta Executor">
+            
+            <h3 class="features-title">مميزات هاك دلتا</h3>
+            
+            <ul class="feature-list">
+                <li>من اقوى الهاكات حمايتاً</li>
+                <li>سهولة الحصول على المفتاح</li>
+                <li>يمكنك بحث السكربتات فيه</li>
+            </ul>
+
+            <div class="status-badge status-working">✓ يعمل</div>
+            
+            <!-- زر التحميل -->
+            <a href="ضع_رابط_ملف_الايفون_هنا.zip" class="download-btn" download>
+                Delta Install ⬇
+            </a>
+            
+            <div class="status-badge status-not-working" style="margin-top: 15px;">X لا يعمل</div>
+            
+            <a href="ضع_رابط_VNG_هنا.zip" class="download-btn" download style="background: #991b1b;">
+                Delta VNG Install ⬇
+            </a>
+        </div>
+
+        <button class="back-btn" onclick="showPage('home-page')">العودة للرئيسية</button>
+    </section>
+
+    <!-- ===== صفحة هاك أندرويد ===== -->
+    <section id="android-page" class="hack-page">
+        <h2 class="welcome-text" style="margin-bottom: 20px;">مرحباً بك في موقع <span>RTX</span> هنا لدينا هاك اكسينو للاندرويد</h2>
+        
+        <div class="hack-card">
+            <!-- صورة Xeno (يمكنك تغيير الرابط لصورة Xeno) -->
+            <img src="https://cdn.discordapp.com/attachments/1570898613461319701/1570899058124529684/5109489df908d6f06b39a10d8c677a24.png?ex=6b13cc01&is=6b127a81&hm=8d7b4f977cd8c9ac4149738282bdb49f80eaf48b8bc1eef8fc79d433f7256da2&" alt="Xeno Executor">
+            
+            <h3 class="features-title">مميزات هاك اكسينو</h3>
+            
+            <ul class="feature-list">
+                <li>حماية اسطوريه</li>
+                <li>يمكنك بحث سكربتات فيه</li>
+                <li>سهولة الاستخدام</li>
+            </ul>
+
+            <div class="status-badge status-working">✓ يعمل</div>
+            
+            <!-- زر التحميل -->
+            <a href="ضع_رابط_ملف_الاندرويد_هنا.apk" class="download-btn" download>
+                Xeno Install ⬇
+            </a>
+        </div>
+
+        <button class="back-btn" onclick="showPage('home-page')">العودة للرئيسية</button>
+    </section>
+
+    <!-- ===== صفحة هاك بيسي ===== -->
+    <section id="pc-page" class="hack-page">
+        <h2 class="welcome-text" style="margin-bottom: 20px;">مرحباً بك في موقع <span>RTX</span> هنا لدينا هاك البيسي</h2>
+        
+        <div class="hack-card">
+            <!-- صورة البيسي -->
+            <img src="https://cdn.discordapp.com/attachments/1570898613461319701/1570899058124529684/5109489df908d6f06b39a10d8c677a24.png?ex=6b13cc01&is=6b127a81&hm=8d7b4f977cd8c9ac4149738282bdb49f80eaf48b8bc1eef8fc79d433f7256da2&" alt="PC Executor">
+            
+            <h3 class="features-title">مميزات هاك البيسي</h3>
+            
+            <ul class="feature-list">
+                <li>أداء عالي على الكمبيوتر</li>
+                <li>دعم كامل للسكربتات</li>
+                <li>واجهة سهلة الاستخدام</li>
+            </ul>
+
+            <div class="status-badge status-working">✓ يعمل</div>
+            
+            <!-- زر التحميل -->
+            <a href="ضع_رابط_ملف_البيسي_هنا.exe" class="download-btn" download>
+                PC Install ⬇
+            </a>
+        </div>
+
+        <button class="back-btn" onclick="showPage('home-page')">العودة للرئيسية</button>
+    </section>
 
     <!-- الحقوق -->
     <footer class="footer-rights">
@@ -208,11 +421,7 @@
         // دالة لفتح وإغلاق القائمة
         function toggleMenu() {
             var menu = document.getElementById("myMenu");
-            if (menu.classList.contains("active")) {
-                menu.classList.remove("active");
-            } else {
-                menu.classList.add("active");
-            }
+            menu.classList.toggle("active");
         }
 
         // إغلاق القائمة إذا تم النقر خارجها
@@ -222,6 +431,32 @@
                 if (menu.classList.contains('active')) {
                     menu.classList.remove('active');
                 }
+            }
+        }
+
+        // دالة ذكية للتنقل بين الصفحات (تخفي الكل وتظهر المطلوب)
+        function showPage(pageId) {
+            // إخفاء كل الصفحات
+            var pages = document.querySelectorAll('.main-content, .hack-page');
+            pages.forEach(function(page) {
+                page.style.display = 'none';
+            });
+
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).style.display = 'flex';
+            
+            // إغلاق القائمة
+            document.getElementById('myMenu').classList.remove('active');
+
+            // تغيير خلفية الموقع حسب الصفحة (اختياري لزيادة الجمال)
+            if (pageId === 'android-page') {
+                document.body.style.background = 'linear-gradient(135deg, #0f172a, #172554)'; // أزرق غامق
+            } else if (pageId === 'iphone-page') {
+                document.body.style.background = 'linear-gradient(135deg, #1a0b0b, #2e0f12)'; // أحمر غامق
+            } else if (pageId === 'pc-page') {
+                document.body.style.background = 'linear-gradient(135deg, #061f16, #0f172a)'; // أخضر غامق
+            } else {
+                document.body.style.background = 'linear-gradient(135deg, #0f172a, #1e1b4b)'; // الافتراضي
             }
         }
     </script>
