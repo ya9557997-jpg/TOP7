@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP7 - الموقع الرسمي</title>
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* شريط التنقل العلوي */
+        .navbar {
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #a855f7, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* زر القائمة (الهامبرغر) */
+        .menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 10px;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: #8b5cf6;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* القائمة المنسدلة */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 70px;
+            left: 20px;
+            background: rgba(30, 27, 75, 0.95);
+            border: 1px solid #4c1d95;
+            border-radius: 8px;
+            padding: 10px;
+            width: 200px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 99;
+            text-align: center;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .dropdown-menu a:hover {
+            background: #4c1d95;
+            color: #a855f7;
+        }
+
+        /* محتوى الصفحة الرئيسي */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* عنوان TOP7 الكبير */
+        .main-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #a855f7, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+
+        /* حاوية الصورة */
+        .image-container {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #4c1d95;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+            margin-bottom: 25px;
+            background-color: #000;
+        }
+
+        .image-container img {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        /* نص الترحيب */
+        .welcome-text {
+            font-size: 22px;
+            color: #e2e8f0;
+            margin-bottom: 40px;
+        }
+
+        .welcome-text span {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        /* الحقوق (TOP7) */
+        .footer-rights {
+            margin-top: auto;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            width: 100%;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo">TOP7</div>
+        <button class="menu-btn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- القائمة المنسدلة -->
+    <div class="dropdown-menu" id="myMenu">
+        <a href="#">هاك أيفون</a>
+        <a href="#">هاك أندرويد</a>
+        <a href="#">هاك بيسي</a>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <h1 class="main-title">TOP7</h1>
+        
+        <div class="image-container">
+            <!-- رابط صورتك -->
+            <img src="https://cdn.discordapp.com/attachments/1570898613461319701/1570899058124529684/5109489df908d6f06b39a10d8c677a24.png?ex=6b13cc01&is=6b127a81&hm=8d7b4f977cd8c9ac4149738282bdb49f80eaf48b8bc1eef8fc79d433f7256da2&" alt="TOP7 Logo">
+        </div>
+
+        <h2 class="welcome-text">مرحباً بكم في موقع <span>TOP7</span></h2>
+    </main>
+
+    <!-- الحقوق -->
+    <footer class="footer-rights">
+        TOP7
+    </footer>
+
+    <script>
+        // دالة لفتح وإغلاق القائمة
+        function toggleMenu() {
+            var menu = document.getElementById("myMenu");
+            if (menu.classList.contains("active")) {
+                menu.classList.remove("active");
+            } else {
+                menu.classList.add("active");
+            }
+        }
+
+        // إغلاق القائمة إذا تم النقر خارجها
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-btn') && !event.target.matches('.menu-btn span')) {
+                var menu = document.getElementById("myMenu");
+                if (menu.classList.contains('active')) {
+                    menu.classList.remove('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
